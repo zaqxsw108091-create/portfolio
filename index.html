@@ -239,6 +239,7 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
       <p class="lead">4인 팀 캡스톤에서 탐지 뒤의 대응 기록과 보고서를 맡았고, 발표에서는 공격자 역할로 4가지 공격을 시연했습니다.</p>
       <div class="cta">
         <a class="btn fill" href="#astra">캡스톤 먼저 보기</a>
+        <a class="btn line" href="#personal">개인 프로젝트 먼저 보기</a>
         <a class="btn line" href="mailto:zaqxsw108091@gmail.com">이메일 보내기</a>
       </div>
     </div>
@@ -246,10 +247,10 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
       <p class="cap">발표 자료에 실린 콘솔 화면의 내용 (2026.11.04, 브루트 포스)</p>
       <ol>
         <li><span class="k red">공격</span><span class="v">감염 PC 192.168.30.2에서 로그인 연속 실패<small>5초 안에 5번</small></span></li>
-        <li><span class="k">탐지</span><span class="v">EVT-001, wjjung, 위험 100<small>규칙 login_bruteforce_fast (탐지 규칙은 조원 담당)</small></span></li>
-        <li><span class="k">판단</span><span class="v">70점 이상이라 즉시 자동조치<small>기준은 팀 공통 규칙</small></span></li>
+        <li><span class="k">탐지</span><span class="v">EVT-001, wjjung, 위험 100<small>규칙 login_bruteforce_fast</small></span></li>
+        <li><span class="k">판단</span><span class="v">70점 이상이라 즉시 자동조치<small>기준은 팀이 정한 규칙</small></span></li>
         <li><span class="k">차단</span><span class="v">성공, pfSense 차단: 192.168.30.2</span></li>
-        <li><span class="k">기록</span><span class="v">티켓 TKT-EVT-001, 보고서 생성<small>이 부분이 제 파트입니다</small></span></li>
+        <li><span class="k">기록</span><span class="v">티켓 TKT-EVT-001, 보고서 생성<small>대응 기록·보고서 (제가 맡은 부분)</small></span></li>
       </ol>
     </div>
   </div>
@@ -292,9 +293,30 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
 <!-- ===================== 보안 ===================== -->
 <div id="panel-security" class="sec-only" role="tabpanel" aria-labelledby="tab-security">
 
+<section class="blk wrap" id="quick">
+  <h2 class="h2">직접 만들고 확인해 본 것</h2>
+  <div class="grid3">
+    <article class="card mini">
+      <h3>Aegis: 방어형 웹 보안 시스템</h3>
+      <p>무차별 대입, 요청 폭주, SQL 인젝션, XSS를 막고 기록하는 시스템을 만들고, Burp Suite로 직접 공격해 계정 잠금과 IP 차단을 확인했습니다.</p>
+      <div class="links"><a href="#aegis">자세히 보기</a></div>
+    </article>
+    <article class="card mini">
+      <h3>내 PC 관제 대시보드</h3>
+      <p>처음 상태를 기준선으로 기억하고 새로 열린 포트, 새 시작프로그램, 꺼진 방화벽을 알려 줍니다.</p>
+      <div class="links"><a href="#pcdash">자세히 보기</a></div>
+    </article>
+    <article class="card mini">
+      <h3>pfSense 직접 구성, DVWA 구축</h3>
+      <p>인터페이스 6개를 나누고 DMZ에 취약 웹서버 DVWA를 올렸고, Kali에서 보낸 ping이 기본 규칙에 막힌 기록을 방화벽 로그로 확인했습니다.</p>
+      <div class="links"><a href="#pfsense">자세히 보기</a></div>
+    </article>
+  </div>
+</section>
+
 <section class="blk wrap" id="astra">
   <h2 class="h2">대표 프로젝트: ASTRA 캡스톤</h2>
-  <p class="h2sub">문제, 팀이 만든 것, 제가 한 것, 근거, 한계 순서로 적었습니다.</p>
+  <p class="h2sub">문제, 구성, 대응·기록 파트, 근거, 한계 순서로 적었습니다.</p>
 
   <article class="card case">
     <div class="case-head">
@@ -304,7 +326,7 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
     </div>
 
     <div class="step">
-      <h4>팀이 만든 환경<span>네트워크와 서버는 조원들이 설계하고 구축했습니다.</span></h4>
+      <h4>프로젝트 환경<span>4인 팀이 구성한 가상 환경입니다.</span></h4>
       <div>
         <figure>
           <a href="assets/astra-network.png"><img src="assets/astra-network.png" alt="ASTRA 네트워크 구성도. 가운데 pfSense를 중심으로 VLAN 8개가 연결되어 있다" loading="lazy"></a>
@@ -330,17 +352,17 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
     </div>
 
     <div class="step">
-      <h4>제가 한 것<span>탐지 뒤의 대응 기록과 보고서입니다.</span></h4>
+      <h4>대응·기록 파트<span>탐지 뒤의 대응 기록과 보고서입니다.</span></h4>
       <div>
         <ul class="flow" aria-label="보안 콘솔 동작 순서">
-          <li>로그 수집<span>팀</span></li>
-          <li>탐지, 위험 점수<span>조원</span></li>
-          <li>대응 등급<span>팀 공통 규칙</span></li>
-          <li>방화벽 차단<span>팀</span></li>
-          <li class="mine">대응 기록, 보고서<span>내 파트</span></li>
+          <li>로그 수집</li>
+          <li>탐지, 위험 점수</li>
+          <li>대응 등급</li>
+          <li>방화벽 차단</li>
+          <li class="mine">대응 기록, 보고서<span>제 담당</span></li>
         </ul>
         <div class="who">
-          <div><span class="tag me">내가 직접</span>
+          <div><span class="tag me">제가 맡은 부분</span>
             <ul>
               <li>탐지 결과, 로그 기록, 대응 내용을 읽어 보고서로 만드는 Python 코드</li>
               <li>대응 요청서, 티켓, 오탐 처리 코드</li>
@@ -350,13 +372,12 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
           <div><span class="tag ai">AI와 함께</span>
             <ul>
               <li>보안 콘솔 프로토타입 (Claude로 제작)</li>
-              <li>제 Python 코드는 Claude에게 구조만 알려 달라고 한 뒤 직접 생각해서 쓰고, Claude에게 검토를 받았습니다.</li>
+              <li>제 Python 코드는 Claude의 검토를 받으며 작성했습니다.</li>
             </ul>
           </div>
-          <div><span class="tag team">팀이 한 것</span>
+          <div><span class="tag team">프로젝트 전체 구성</span>
             <ul>
-              <li>점수 구간(70점, 50점) 같은 공통 규칙은 함께 결정</li>
-              <li>네트워크 설계와 권한 회수 콘솔, 이상 탐지 규칙, 서버와 DNS와 pfSense</li>
+              <li>네트워크 설계, 서버·DNS·pfSense, 이상 탐지 규칙, 권한 회수 콘솔, 점수 구간(70점, 50점) 같은 공통 규칙(함께 결정)</li>
             </ul>
           </div>
         </div>
@@ -389,14 +410,14 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
             <figcaption>차단 승인 화면. 티켓 TKT-EVT-001, 처리 결과 "성공, pfSense 차단: 192.168.30.2".</figcaption>
           </figure>
         </div>
-        <p style="font-size:14.5px;color:var(--sub);margin-bottom:14px">위 두 장은 발표 자료에 실린 최종 콘솔 화면입니다 (2026.11.04). 최종 콘솔 화면은 팀이 만들었습니다.</p>
+        <p style="font-size:14.5px;color:var(--sub);margin-bottom:14px">위 두 장은 발표 자료에 실린 팀 최종 콘솔 화면입니다 (2026.11.04).</p>
         <figure style="margin-top:14px">
           <a href="assets/astra-pfsense-rule.png"><img src="assets/astra-pfsense-rule.png" alt="pfSense 방화벽 규칙 화면. 맨 위에 soar_block 목록을 차단하는 보안 콘솔 차단 규칙이 있다" loading="lazy"></a>
-          <figcaption>pfSense 방화벽 규칙. 맨 위 줄이 보안 콘솔이 차단 목록(soar_block)에 넣은 IP를 막는 규칙입니다. (방화벽 설정은 조원 담당)</figcaption>
+          <figcaption>팀 pfSense 방화벽 규칙. 맨 위 줄이 보안 콘솔이 차단 목록(soar_block)에 넣은 IP를 막는 규칙입니다.</figcaption>
         </figure>
         <p style="margin-top:12px;font-size:15.5px">팀 문서에 11월 4일 pfSense 실제 차단·해제 시험 기록이 있습니다.</p>
 
-        <p style="margin-top:22px;font-size:15.5px"><b>제 파트의 결과물: 보고서와 티켓</b></p>
+        <p style="margin-top:22px;font-size:15.5px"><b>제 파트의 결과물: 보고서와 티켓</b> 같은 사건을 기술팀용(상세)과 경영진용(요약) 보고서로 나눠 만들었습니다.</p>
         <figure style="margin-top:10px">
           <a href="assets/astra-report-tech-bottom.jpg"><img src="assets/astra-report-tech-bottom.jpg" alt="기술팀용 초동대응 보고서 화면. 탐지 근거, 시간순 사고 경위(11-03 IP 차단, 차단 해제, 11-05 차단 성공), 조치 내역, 현재 상태, 후속 조치 항목" loading="lazy"></a>
           <figcaption>기술팀용(상세) 초동대응 보고서. 탐지 근거, 시간순 사고 경위, 조치 내역, 현재 상태, 후속 조치가 들어갑니다. 사고 경위에 11월 3일 차단과 차단 해제, 11월 5일 차단 성공 기록이 남아 있습니다.</figcaption>
@@ -443,9 +464,9 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
   </article>
 </section>
 
-<section class="blk wrap">
+<section class="blk wrap" id="pfsense">
   <h2 class="h2">캡스톤 초반 개인 실습: pfSense 방화벽 직접 구성</h2>
-  <p class="h2sub">캡스톤 초반(2026.10.22~23)에 학원 PC의 VMware에 pfSense 방화벽을 직접 설치해 망의 기본 구성을 해 봤습니다. 최종 발표에는 망 구성을 전공한 조원이 만든 망을 썼습니다.</p>
+  <p class="h2sub">캡스톤 초반(2026.10.22~23)에 학원 PC의 VMware에 pfSense 방화벽을 직접 설치해 망의 기본 구성을 해 봤습니다.</p>
   <article class="card fix" style="margin-top:22px">
     <dl style="grid-template-columns:96px 1fr">
       <dt>한 것</dt><dd>pfSense CE 2.9.0 설치, 인터페이스 6개(WAN, LAN, OPT1~OPT4)를 나누고, WAN은 DHCP로 받고 나머지 5개는 구역별 IP를 직접 설정, 외부 공개 구역(DMZ)에 취약 웹서버 DVWA(192.168.10.10) 구축</dd>
@@ -489,7 +510,7 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
       </dl>
       <p class="limit"><b>한계</b> 작업기록(2026.10.27) 시점에는 키가 없어 실제 AI 호출은 시험하지 못했고, 가짜 응답으로 검사 코드만 확인했습니다.</p>
     </article>
-    <article class="card fix">
+    <article class="card fix" id="fixes">
       <h3>시험하다 찾아서 고친 것</h3>
       <dl>
         <dt>문제</dt><dd>한글이 섞인 가짜 보안 토큰을 보내면 403 거부가 아니라 서버 오류(500)가 났습니다.</dd>
@@ -513,11 +534,11 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
   </div>
 </section>
 
-<section class="blk wrap">
+<section class="blk wrap" id="personal">
   <h2 class="h2">개인 프로젝트</h2>
   <p class="h2sub">과제가 아니라 스스로 정해서 AI와 함께 만든 것입니다.</p>
   <div class="rows">
-    <article class="card row">
+    <article class="card row" id="aegis">
       <a class="pic" href="assets/aegis-dashboard.png"><img src="assets/aegis-dashboard.png" alt="Aegis 관제 콘솔 화면" loading="lazy"></a>
       <div class="txt">
         <p style="margin-bottom:8px"><span class="tag me">개인 프로젝트</span></p>
@@ -535,7 +556,7 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
       </div>
     </article>
 
-    <article class="card row flip">
+    <article class="card row flip" id="pcdash">
       <a class="pic" href="assets/pc-dashboard.png"><img src="assets/pc-dashboard.png" alt="내 PC 관제 대시보드 화면 (예제 모드)" loading="lazy"></a>
       <div class="txt">
         <p style="margin-bottom:8px"><span class="tag me">개인 프로젝트</span></p>
@@ -758,11 +779,11 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
   <p class="h2sub">AI가 짠 것을 그대로 믿지 않고, 확인할 수 있는 형태로 만듭니다.</p>
   <ol class="aiway" style="padding:0;margin-bottom:0">
     <li><span class="n">1단계</span><b>내가 정한다</b>무엇을 만들지, 어떤 기능을 넣고 뺄지 정합니다.</li>
-    <li><span class="n">2단계</span><b>AI가 짠다</b>Claude(Claude Code), Codex, ChatGPT, Gemini에게 화면, 로직, 테스트 코드를 맡깁니다.</li>
+    <li><span class="n">2단계</span><b>AI가 짠다</b>코드는 Claude(Claude Code), Copilot, Codex, 그림은 Manus, 코드와 그림 모두 ChatGPT, Gemini에게 맡깁니다. 도구마다 사용 한도가 있어 작업 종류에 맞춰 나눠 쓰고 번갈아 씁니다.</li>
     <li><span class="n">3단계</span><b>테스트로 확인한다</b>실행하고, 자동 테스트를 돌리고, 틀린 곳을 찾아 고치게 합니다. 최종 테스트는 직접 합니다.</li>
     <li><span class="n">4단계</span><b>기록하고 한계를 적는다</b>저장소에 "내가 정한 것, AI가 짠 것, 고친 것"과 한계를 나눠 남깁니다.</li>
   </ol>
-  <p class="honest">솔직하게 적습니다. 여기 있는 코드는 대부분 AI와 함께 만들었고, 제 C, Java, Python 문법은 기초 수준입니다. 캡스톤에서 처음 막힌 곳도 return, 딕셔너리, ==와 =의 차이 같은 기초였습니다. 그래서 프로젝트마다 직접 한 것과 AI와 함께 한 것, 한계를 나눠 적었습니다.</p>
+  <p class="honest">코드는 AI와 함께 만들고, 결과는 직접 검증합니다. 규칙 파일(CLAUDE.md, AGENTS.md)에 지킬 것을 먼저 정해 두고, AI가 점수·IP·시각 같은 사실을 바꾸면 결과를 버리는 검사 코드와 자동 테스트로 확인합니다. 프로젝트마다 직접 한 것과 AI와 함께 한 것, 한계를 나눠 기록합니다.</p>
 
   <div class="card tablebox">
     <table class="tests">
@@ -785,9 +806,9 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
     <dl>
       <div><dt>학력</dt><dd>학점은행제 공업전문학사 정보처리전공, 평점 3.8/4.5 (2027.02 졸업예정, 2026.12.15 학위신청 예정)<br>마산제일고등학교 졸업 (2018.02, 자연계열)</dd></div>
       <div><dt>교육</dt><dd>SKT ALEPH 보안과정, 코리아AI아카데미 (2026.08.11~11.12)<br>SBS게임아카데미, C언어부터 Unity 기초 (2024.06~2025.01, 약 7개월)</dd></div>
-      <div><dt>자격</dt><dd>네트워크관리사 2급 필기 합격 (2026.11.03), 실기 12.06 응시 예정<br>한국사능력검정시험 1급 (2016.02), 운전면허 1종 보통</dd></div>
+      <div><dt>자격</dt><dd>네트워크관리사 2급 필기 합격 (2026.11.03), 실기 2026.12.06 응시, 결과 발표 대기<br>한국사능력검정시험 1급 (2016.02), 운전면허 1종 보통</dd></div>
       <div><dt>경력</dt><dd>케이제이로지텍 (2025.06~2025.08), 물류 현장 근무. 적재와 피킹, 앱 기록, 적재 사진 증빙</dd></div>
-      <div><dt>근무 조건</dt><dd>야간·교대근무 가능, 합격 시 근무지로 이사 가능</dd></div>
+      <div><dt>근무 조건</dt><dd>야간·교대근무 가능, 지방 출장 가능, 합격 시 근무지로 이사 가능</dd></div>
       <div><dt>일하는 태도</dt><dd>정해진 규칙을 지키고, 확인한 것을 기록으로 남깁니다. 팀에서 아무도 고르지 않은 파트를 맡았고, 시간이 부족할 때는 "최소 작업물을 먼저 만들고 남는 시간에 기능을 더하자"고 제안했습니다.</dd></div>
     </dl>
   </div>
@@ -802,7 +823,7 @@ footer small{display:block;margin-top:22px;color:#93A0B3;font-size:13.5px}
       <a class="btn fill" href="mailto:zaqxsw108091@gmail.com">zaqxsw108091@gmail.com</a>
       <a class="btn line" href="https://github.com/zaqxsw108091-create">GitHub</a>
     </div>
-    <small>이 사이트도 Claude와 함께 만들었습니다. 내용은 이력서, 캡스톤 자료, 각 저장소의 README와 작업기록에서 확인되는 것만 넣었습니다. (2026.11.24 기준)</small>
+    <small>이 사이트도 Claude와 함께 만들었습니다. 내용은 이력서, 캡스톤 자료, 각 저장소의 README와 작업기록에서 확인되는 것만 넣었습니다. (2026.12.13 기준)</small>
   </div>
 </footer>
 
